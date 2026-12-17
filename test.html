@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>test</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  body { display: flex; align-items: center; justify-content: center; }
+  /* กว้าง 60% ของจอ แต่สูงไม่เกิน 70% ของจอ คงสัดส่วน 16:9 */
+  #box { width: 60vw; max-width: 124.4vh; }
+  #close { display: block; margin: 0 0 6px auto; padding: 6px 16px; border: 0;
+           border-radius: 4px; background: #d33; color: #fff; font-size: 16px; cursor: pointer; }
+  #video { position: relative; padding-top: 56.25%; background: #000; }
+  iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+  <div id="box">
+    <button id="close">ปิด ✕</button>
+    <div id="video">
+      <iframe src="https://www.youtube.com/embed/yzAuVgJ-frc?autoplay=1&rel=0"
+              allow="autoplay; encrypted-media"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+<script>
+  document.getElementById("close").addEventListener("click", function () {
+    if (window.cef) cef.emit("test:close");
+  });
+</script>
+</body>
+</html>
